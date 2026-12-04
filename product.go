@@ -50,6 +50,7 @@ func (c *ChangeTracker) Dirty(field Field) bool {
 }
 
 type ProductID string
+
 type Product struct {
 	id      ProductID
 	name    string
@@ -67,7 +68,6 @@ func NewProduct(id ProductID, name string, price int64, stock int) (*Product, er
 	if stock < 0 {
 		return nil, ErrNegativeStock
 	}
-
 	p := &Product{
 		id:     id,
 		name:   name,
@@ -75,7 +75,6 @@ func NewProduct(id ProductID, name string, price int64, stock int) (*Product, er
 		stock:  stock,
 		status: StatusActive,
 	}
-
 	if stock == 0 {
 		p.status = StatusOutOfStock
 	}
@@ -88,15 +87,15 @@ func (p *Product) Price() int64   { return p.price }
 func (p *Product) Stock() int     { return p.stock }
 func (p *Product) Status() Status { return p.status }
 
-func (p *Product) IsDirty(field Field) bool {
-	return p.tracker.Dirty(field)
-}
+func (p *Product) IsDirty(field Field) bool { return p.tracker.Dirty(field) }
 
 func (p *Product) UpdatePrice(newPrice int64) error {
 	if newPrice < 0 {
+
 		return ErrNegativePrice
 	}
 	if p.price == newPrice {
+
 		return nil
 	}
 	p.price = newPrice
@@ -118,12 +117,11 @@ func (p *Product) UpdateStatus(newStatus Status) error {
 		return ErrInvalidStatus
 	}
 	if p.status == newStatus {
+
 		return nil
 	}
-
 	p.status = newStatus
 	p.tracker.Track(FieldStatus, p.status)
-
 	return nil
 }
 
@@ -131,15 +129,11 @@ func (p *Product) DecreaseStock(quantity int) error {
 	if quantity <= 0 {
 		return fmt.Errorf("%w: got %d", ErrInvalidQuantity, quantity)
 	}
-
 	if p.stock < quantity {
 		return fmt.Errorf("%w: available %d, requested %d", ErrNotEnoughStock, p.stock, quantity)
 	}
-
 	p.stock -= quantity
-
 	p.tracker.Track(FieldStock, p.stock)
-
 	if p.stock == 0 && p.status != StatusOutOfStock {
 		p.status = StatusOutOfStock
 		p.tracker.Track(FieldStatus, p.status)
