@@ -62,7 +62,6 @@ type Product struct {
 
 func NewProduct(id ProductID, name string, price int64, stock int) (*Product, error) {
 	if price < 0 {
-
 		return nil, ErrNegativePrice
 	}
 	if stock < 0 {
@@ -91,11 +90,9 @@ func (p *Product) IsDirty(field Field) bool { return p.tracker.Dirty(field) }
 
 func (p *Product) UpdatePrice(newPrice int64) error {
 	if newPrice < 0 {
-
 		return ErrNegativePrice
 	}
 	if p.price == newPrice {
-
 		return nil
 	}
 	p.price = newPrice
@@ -117,7 +114,6 @@ func (p *Product) UpdateStatus(newStatus Status) error {
 		return ErrInvalidStatus
 	}
 	if p.status == newStatus {
-
 		return nil
 	}
 	p.status = newStatus
